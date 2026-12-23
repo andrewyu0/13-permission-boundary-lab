@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 152 147" fill="none">
+	<defs>
+		<linearGradient id="shell" x2=".45" y2="1">
+			<stop stop-color="white"/><stop offset=".63" stop-color="#fafbfd"/><stop offset="1" stop-color="#d3d9e3"/>
+		</linearGradient>
+		<linearGradient id="visor" x2=".6" y2="1">
+			<stop stop-color="#414956"/><stop offset=".55" stop-color="#262b37"/><stop offset="1" stop-color="#11161e"/>
+		</linearGradient>
+		<linearGradient id="trim" x2=".55" y2="1">
+			<stop stop-color="#ffb158"/><stop offset=".42" stop-color="#ff8837"/><stop offset="1" stop-color="#ff5414"/>
+		</linearGradient>
+	</defs>
+	<ellipse cx="74" cy="138" rx="35" ry="5" fill="#393f50" opacity=".13"/>
+	<g stroke="#20232b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+		<!-- Antenna, far ear and far arm -->
+		<path d="m58 35-5-20"/>
+		<circle cx="52" cy="12" r="7.3" fill="url(#trim)"/>
+		<path d="m49 10 2-1" stroke="white" stroke-width="2"/>
+		<rect x="117" y="48" width="21" height="31" rx="9" fill="url(#trim)" transform="rotate(-4 117 48)"/>
+		<path d="M104 86q14-3 21 19c2 9-3 15-10 11l-14-12Z" fill="url(#shell)"/>
+		<!-- Body -->
+		<path d="M43 91q-2 23 15 35 14 10 35 2 18-8 18-39Z" fill="url(#shell)"/>
+		<path d="M46 95q10 37 40 35-40 4-40-35" fill="#bbc3d0" stroke="none"/>
+		<path d="M53 95q31 12 55-1" stroke-width="7"/>
+		<rect x="79" y="108" width="18" height="9" rx="4" fill="url(#trim)" stroke-width="2.5" transform="rotate(-6 79 108)"/>
+		<!-- Rounded housing -->
+		<path d="M18 62C17 36 35 24 63 22l22-1c26-1 42 9 44 34l1 9c2 22-13 32-36 35l-29 2C34 102 20 93 18 62Z" fill="url(#shell)"/>
+		<path d="M21 67q8 16 35 22t61 0q-9 8-48 10-43 3-48-32Z" stroke="none" fill="#c6ceda"/>
+		<path d="M31 44q8-14 33-15" stroke="white" stroke-width="5"/>
+		<!-- Glass face -->
+		<path d="M47 66C45 48 55 39 72 38l25-2q25-2 27 22l.4 6c1 15-7 22-24 24l-24 2C58 92 49 84 47 66Z" fill="url(#visor)"/>
+		<path d="M54 57q2-12 20-13l22-2" stroke="#69717f" stroke-width="3"/>
+		<path d="m74 60 .6 10m30-13 .7 10" stroke="#96f5e0" stroke-width="8.4"/>
+		<path d="M86 72q4 4 9-1" stroke="#96f5e0" stroke-width="3"/>
+		<path d="m63 76 5-.5m43-3 4-.5" stroke="#ff8845" stroke-width="3.5"/>
+		<!-- Headphone and near arm -->
+		<rect x="10" y="54" width="27" height="34" rx="12" fill="url(#trim)" transform="rotate(-9 10 54)"/>
+		<path d="M18 62q1-5 5-5" stroke="#ffd49a" stroke-width="3"/>
+		<path d="m26 66 1 7" stroke-width="4"/>
+		<path d="M48 96c-7-3-18 5-21 14-4 11 3 16 11 12 10-4 19-21 10-26Z" fill="url(#shell)"/>
+		<path d="M29 108q2 6 12 9" stroke="#fb732a" stroke-width="4"/>
+		<path d="M29 107q2 6 13 10" stroke-width="2"/>
+	</g>
+</svg>

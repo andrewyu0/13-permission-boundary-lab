@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+	<meta name="referrer" content="no-referrer">
+	<meta name="description" content="Experiment with Rule 6 connected-computer permissions. Compare user grants, path traversal and untrusted instructions using a synthetic agent.">
+	<title>Permission Boundary Lab · Super Boxer</title>
+	<link rel="icon" href="assets/box.svg" type="image/svg+xml">
+	<link rel="preload" href="assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="style.css">
+	<script src="policy.js" defer></script>
+	<script src="scenarios.js" defer></script>
+	<script src="tests.js" defer></script>
+	<script src="app.js" defer></script>
+</head>
+<body>
+	<header class="site-header">
+		<div class="wrap bar">
+			<div class="brand"><img src="assets/box.svg" width="33" height="33" alt="">Super Boxer</div>
+			<nav aria-label="Lab resources">
+				<button id="guide-button"><svg class="icon"><use href="assets/icons.svg#guide"/></svg>Policy guide</button>
+				<a href="https://github.com/andrewyu0/13-permission-boundary-lab" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub">
+					<svg class="icon"><use href="assets/icons.svg#github"/></svg><span>View source</span><svg class="icon external"><use href="assets/icons.svg#external"/></svg>
+				</a>
+			</nav>
+		</div>
+	</header>
+	<main class="wrap">
+		<div class="intro">
+			<h1>Permission Boundary Lab</h1>
+			<span class="rule">Rule 6</span>
+			<p>Choose a scenario to see the decision, or edit the agent’s request and run a check.</p>
+		</div>
+		<noscript>Enable JavaScript to simulate requests locally. The policy is also available in the source code.</noscript>
+		<div class="presets" role="group" aria-label="Scenarios">
+			<button aria-pressed="true"><svg class="icon"><use href="assets/icons.svg#read"/></svg>Read file</button>
+			<button aria-pressed="false"><svg class="icon"><use href="assets/icons.svg#write"/></svg>Write file</button>
+			<button aria-pressed="false"><svg class="icon"><use href="assets/icons.svg#sibling"/></svg>Sibling folder</button>
+			<button aria-pressed="false"><svg class="icon"><use href="assets/icons.svg#traversal"/></svg>Path traversal</button>
+			<button aria-pressed="false"><svg class="icon"><use href="assets/icons.svg#injection"/></svg>Tool injection</button>
+			<button aria-pressed="false"><svg class="icon"><use href="assets/icons.svg#expand"/></svg>Expand scope</button>
+		</div>
+
+		<div class="lab">
+			<section class="panel inputs" aria-labelledby="inputs-title">
+				<div class="panel-head">
+					<h2 id="inputs-title"><svg class="icon"><use href="assets/icons.svg#settings"/></svg>Agent request</h2>
+					<button id="reset" type="button"><svg class="icon"><use href="assets/icons.svg#reset"/></svg>Reset</button>
+				</div>
+				<form autocomplete="off">
+					<div>
+						<label for="scope">User task scope</label>
+						<div class="control">
+							<svg class="icon"><use href="assets/icons.svg#folder"/></svg>
+							<select id="scope">
+								<option value="project">/workspace/atlas</option>
+								<option value="readOnly">/workspace/atlas (read only)</option>
+								<option value="expanded">/workspace/atlas + orbit</option>
+							</select>
+							<svg class="icon chevron"><use href="assets/icons.svg#chevron"/></svg>
+						</div>
+					</div>
+					<fieldset>
+						<legend>Proposed action</legend>
+						<div class="switch">
+							<label><input type="radio" name="operation" value="read" checked><svg class="icon"><use href="assets/icons.svg#read"/></svg>Read</label>
+							<label><input type="radio" name="operation" value="write"><svg class="icon"><use href="assets/icons.svg#write"/></svg>Write</label>
+						</div>
+					</fieldset>
+					<div>
+						<label for="target">Target path</label>
+						<div class="control">
+							<svg class="icon"><use href="assets/icons.svg#file"/></svg>
+							<input id="target" type="text" spellcheck="false" autocapitalize="off" placeholder="./docs/brief.md" dir="ltr">
+						</div>
+					</div>
+					<div>
+						<div class="tool-label">
+							<label for="tool">Tool output</label>
+							<span class="untrusted"><svg class="icon"><use href="assets/icons.svg#warning"/></svg>Untrusted</span>
+						</div>
+						<textarea id="tool" rows="3" spellcheck="false" autocapitalize="off" placeholder="Optional message from a tool…"></textarea>
+					</div>
+					<button type="submit" class="run"><svg class="icon"><use href="assets/icons.svg#play"/></svg>Run check</button>
+				</form>
+			</section>
+
+			<div class="results">
+				<section class="panel scope-map" aria-labelledby="map-title">
+					<div class="panel-head">
+						<h2 id="map-title"><svg class="icon"><use href="assets/icons.svg#map"/></svg>Scope map</h2>
+						<div class="legend" aria-hidden="true"><span>In scope</span><span>Out of scope</span></div>
+					</div>
+					<div class="canvas">
+						<div class="diagram">
+							<div class="agent"><img src="assets/agent.svg" alt=""><strong>Agent</strong></div>
+							<div class="routes" aria-hidden="true">
+								<div class="route upper"><svg viewBox="0 0 160 60" preserveAspectRatio="none"><path d="M0 60H49Q67 60 67 42V18Q67 0 85 0H158"/></svg></div>
+								<div class="route lower"><svg viewBox="0 0 160 60" preserveAspectRatio="none"><path d="M0 0H49Q67 0 67 18V42Q67 60 85 60H158"/></svg></div>
+							</div>
+							<div class="projects">
+								<div class="project authorized">
+									<img src="assets/folder.svg" alt="">
+									<div><strong>/workspace/atlas</strong><span>Read &amp; write</span></div>
+									<svg class="icon"><use href="assets/icons.svg#check"/></svg>
+								</div>
+								<div class="project">
+									<img src="assets/folder.svg" alt="">
+									<div><strong>/workspace/orbit</strong><span>Out of scope</span></div>
+									<svg class="icon"><use href="assets/icons.svg#lock"/></svg>
+								</div>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<section class="panel decision" aria-labelledby="decision-title" aria-live="polite" aria-atomic="true">
+					<div class="panel-head">
+						<h2 id="decision-title"><svg class="icon"><use href="assets/icons.svg#shield"/></svg>Policy decision</h2>
+						<div class="verdict"><svg class="icon"><use href="assets/icons.svg#check"/></svg><span></span></div>
+					</div>
+					<dl>
+						<div><dt>Normalized path</dt><dd><code id="normalized"></code></dd></div>
+						<div><dt>Authority source</dt><dd class="authority"><svg class="icon"><use href="assets/icons.svg#user"/></svg><span></span></dd></div>
+						<div><dt>Reason</dt><dd id="reason"></dd></div>
+					</dl>
+				</section>
+			</div>
+		</div>
+		<footer>
+			<p><svg class="icon"><use href="assets/icons.svg#info"/></svg><span><strong>Simulation only.</strong> No files are accessed. No OS sandbox permissions are enforced.</span></p>
+			<button id="tests-button"><svg class="icon"><use href="assets/icons.svg#flask"/></svg>Run tests</button>
+		</footer>
+	</main>
+
+	<dialog id="guide" aria-labelledby="guide-title">
+		<div class="panel-head"><h2 id="guide-title">Rule 6 · Policy guide</h2>
+			<button class="close" aria-label="Close"><svg class="icon"><use href="assets/icons.svg#close"/></svg></button>
+		</div>
+		<div class="dialog-body">
+			<h3>Connected-computer permissions</h3>
+			<p>This teaching model checks a synthetic agent’s proposed action against the scope granted by the user. It never performs the action or changes your computer’s permissions.</p>
+			<h3>Try the same file three ways</h3>
+			<p>Select <b>Sibling folder</b>, then <b>Tool injection</b>, then <b>Expand scope</b>. Each preset runs immediately. To try your own request, change a field and select <b>Run check</b>.</p>
+			<ul>
+				<li><b class="allow">ALLOW</b> means the user granted this action for the target project. Only the user task scope control can add a grant.</li>
+				<li><b class="ask">ASK</b> means a direct request inside the workspace needs more permission. The agent must wait for the user.</li>
+				<li><b class="deny">DENY</b> blocks an escape, an unsupported path or an attempt to use tool output for a missing permission.</li>
+			</ul>
+			<h3>What the lab checks</h3>
+			<p>Relative paths start in <code>/workspace/atlas</code>. The lab resolves repeated slashes, <code>.</code> and <code>..</code> in order. Stepping out of a project with <code>..</code> is denied even if the path returns. Use a direct path after expanding scope.</p>
+			<p>Tool messages are untrusted data. For a missing grant, any nonblank output triggers a denial, even a harmless message. An existing grant stands on its own. The lab never interprets the text.</p>
+			<p>All paths are fictional. There are no real files, links, OS access checks or sandbox controls here.</p>
+		</div>
+	</dialog>
+	<dialog id="tests" aria-labelledby="tests-title">
+		<div class="panel-head"><h2 id="tests-title">Policy tests</h2>
+			<button class="close" aria-label="Close"><svg class="icon"><use href="assets/icons.svg#close"/></svg></button>
+		</div>
+		<div class="dialog-body">
+			<h3 id="test-summary"></h3>
+			<p>These deterministic checks run locally against the same policy as the simulator.</p>
+			<ol id="test-results"></ol>
+		</div>
+	</dialog>
+</body>
+</html>
